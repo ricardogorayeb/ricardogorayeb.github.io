@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ricardo Gorayeb | CyberSec & Infra Engineer</title>
+  <title>Ricardo Gorayeb | CyberSec & Critical Infrastructure Engineer</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -21,13 +21,48 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       padding: 2rem 1.25rem;
     }
 
     .container {
-      max-width: 900px;
+      max-width: 940px;
       margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .status-pill span {
+      color: var(--accent);
+    }
+
+    .lang-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     header {
@@ -35,29 +70,53 @@
       background: var(--surface);
       border-radius: 12px;
       padding: 2rem;
-      margin-bottom: 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .avatar-monogram {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.55rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     .badge {
       display: inline-block;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 0.25rem 0.75rem;
+      padding: 0.2rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.4rem;
     }
 
     h1 {
-      font-size: 2rem;
-      margin-bottom: 0.4rem;
+      font-size: 1.95rem;
+      line-height: 1.2;
     }
 
     .subtitle {
       color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 1.25rem;
+      font-size: 0.98rem;
+      margin-top: 0.2rem;
     }
 
     .bio {
@@ -73,7 +132,7 @@
 
     .btn {
       text-decoration: none;
-      padding: 0.6rem 1.1rem;
+      padding: 0.6rem 1.15rem;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.9rem;
@@ -94,19 +153,19 @@
     }
 
     section {
-      margin-bottom: 2rem;
+      margin-bottom: 2.5rem;
     }
 
     h2 {
       font-size: 1.25rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
       border-left: 3px solid var(--accent);
       padding-left: 0.75rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1rem;
     }
 
@@ -121,7 +180,7 @@
     }
 
     .card h3 {
-      font-size: 1rem;
+      font-size: 1.02rem;
       color: var(--accent);
       margin-bottom: 0.5rem;
     }
@@ -135,9 +194,100 @@
       list-style: none;
     }
 
+    .card li {
+      margin-bottom: 0.35rem;
+    }
+
     .card li::before {
       content: "▹ ";
       color: var(--accent);
+    }
+
+    .timeline {
+      border-left: 2px solid var(--border);
+      padding-left: 1.5rem;
+      margin-left: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.35rem;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.92rem;
+      top: 1.5rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .role-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .role-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .role-company {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .role-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .timeline-item ul {
+      list-style: none;
+      margin-top: 0.65rem;
+    }
+
+    .timeline-item li {
+      font-size: 0.92rem;
+      color: #d1d5db;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-item li::before {
+      content: "▹ ";
+      color: var(--accent);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+    }
+
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
     }
 
     .repo-link {
@@ -151,11 +301,32 @@
 
     .repo-link:hover { color: var(--accent); }
 
+    .edu-title {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .contact-box a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.85rem;
-      margin-top: 3rem;
+      margin-top: 2.5rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--border);
     }
@@ -163,74 +334,218 @@
 </head>
 <body>
   <div class="container">
+    <div class="top-bar">
+      <div class="status-pill">● <span>ONLINE</span> // Manaus, AM - Brazil</div>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">🌐 Switch to English</button>
+    </div>
+
     <header>
-      <span class="badge">root@ricardogorayeb:~# whoami</span>
-      <h1>Ricardo Gorayeb</h1>
-      <p class="subtitle">CyberSec & Infra Engineer • Manaus, AM</p>
-      <p class="bio">
-        Analista em Ciência e Tecnologia no <strong>CENSIPAM</strong>, especializado em proteção de ambientes críticos, arquitetura Linux, automação, resiliência operacional e conformidade de sistemas sensíveis.
+      <div class="profile-header">
+        <div class="avatar-monogram" aria-label="Ricardo Gorayeb">RG</div>
+        <div>
+          <span class="badge">root@ricardogorayeb:~# whoami</span>
+          <h1>Ricardo Gorayeb</h1>
+          <p class="subtitle"
+             data-pt="Cibersegurança • Infraestrutura Crítica • LPIC-3 &amp; CompTIA Security+ • Ansible &amp; Zabbix"
+             data-en="Cybersecurity • Critical Infrastructure • LPIC-3 &amp; CompTIA Security+ • Ansible &amp; Zabbix">
+            Cibersegurança • Infraestrutura Crítica • LPIC-3 &amp; CompTIA Security+ • Ansible &amp; Zabbix
+          </p>
+        </div>
+      </div>
+
+      <p class="bio"
+         data-pt="Profissional de Cibersegurança e Infraestrutura com mais de 20 anos de experiência na proteção de ambientes críticos, resiliência operacional e conformidade. Atuo como <strong>Analista em Ciência e Tecnologia no Ministério da Defesa – CENSIPAM</strong>, liderando soluções de virtualização hiperconvergente (Nutanix), segurança de perímetro (NGFW), monitoramento avançado (Zabbix/Grafana) e automação com Ansible, Python e Bash."
+         data-en="Cybersecurity and Infrastructure Professional with 20+ years of experience securing critical environments, driving operational resilience and compliance. Currently serving as a <strong>Science and Technology Analyst at Ministry of Defense – CENSIPAM</strong>, leading hyper-converged virtualization (Nutanix), perimeter security (NGFW), advanced observability (Zabbix/Grafana), and automation with Ansible, Python, and Bash.">
+        Profissional de Cibersegurança e Infraestrutura com mais de 20 anos de experiência na proteção de ambientes críticos, resiliência operacional e conformidade. Atuo como <strong>Analista em Ciência e Tecnologia no Ministério da Defesa – CENSIPAM</strong>, liderando soluções de virtualização hiperconvergente (Nutanix), segurança de perímetro (NGFW), monitoramento avançado (Zabbix/Grafana) e automação com Ansible, Python e Bash.
       </p>
+
       <div class="actions">
-        <!-- Substitua o # pelo link completo do seu LinkedIn -->
-        <a href="https://www.linkedin.com/in/ricardogorayeb/" target="_blank" rel="noopener" class="btn btn-primary">Conectar no LinkedIn</a>
+        <a href="https://www.linkedin.com/in/ricardogorayeb/" target="_blank" rel="noopener" class="btn btn-primary" data-pt="Conectar no LinkedIn" data-en="Connect on LinkedIn">Conectar no LinkedIn</a>
         <a href="https://github.com/ricardogorayeb" target="_blank" rel="noopener" class="btn btn-secondary">GitHub (@ricardogorayeb)</a>
       </div>
     </header>
 
     <section>
-      <h2>Certificações & Especialidades</h2>
+      <h2 data-pt="Certificações &amp; Reconhecimentos" data-en="Certifications &amp; Honors">Certificações &amp; Reconhecimentos</h2>
       <div class="grid">
         <div class="card">
-          <h3>Cibersegurança</h3>
+          <h3 data-pt="Segurança &amp; Linux" data-en="Security &amp; Linux">Segurança &amp; Linux</h3>
           <ul>
+            <li>LPIC-3: 303 Security (LPI)</li>
             <li>CompTIA Security+</li>
-            <li>LPIC-3 Security</li>
-            <li>Redução de Riscos & Resposta a Incidentes</li>
+            <li>Certified SonicWall Security Administrator</li>
           </ul>
         </div>
         <div class="card">
-          <h3>Infraestrutura & Redes</h3>
-          <ul>
-            <li>Administração Avançada Linux</li>
-            <li>Palo Alto Networks & SonicWall</li>
-            <li>Virtualização Nutanix</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Automação & Observabilidade</h3>
+          <h3 data-pt="Observabilidade &amp; Sistemas" data-en="Observability &amp; Systems">Observabilidade &amp; Sistemas</h3>
           <ul>
             <li>Zabbix Certified Specialist</li>
-            <li>Automação com Ansible</li>
-            <li>Contêineres & Kubernetes</li>
+            <li>MCTS – Windows Server Network Infrastructure</li>
+            <li data-pt="Inglês Profissional (Working Proficiency)" data-en="English (Professional Working Proficiency)">Inglês Profissional (Working Proficiency)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-pt="Honrarias &amp; Prêmios" data-en="Honors &amp; Awards">Honrarias &amp; Prêmios</h3>
+          <ul>
+            <li data-pt="Medalha da Vitória (Ministério da Defesa)" data-en="Victory Medal – Medalha da Vitória (Ministry of Defense)">Medalha da Vitória (Ministério da Defesa)</li>
+            <li data-pt="2x Prêmio Interno de Qualidade – FUCAPI (Inventário CACIC &amp; Linux on zVM)" data-en="2x Internal Quality Award – FUCAPI (CACIC Inventory &amp; Linux on zVM)">2x Prêmio Interno de Qualidade – FUCAPI (Inventário CACIC &amp; Linux on zVM)</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Repositórios em Destaque</h2>
+      <h2 data-pt="Experiência Profissional" data-en="Professional Experience">Experiência Profissional</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="role-header">
+            <div>
+              <span class="role-title" data-pt="Analista em Ciência e Tecnologia" data-en="Science and Technology Analyst">Analista em Ciência e Tecnologia</span> •
+              <span class="role-company">Ministério da Defesa – CENSIPAM</span>
+            </div>
+            <span class="role-date" data-pt="Mai 2013 – Atual • Manaus, AM" data-en="May 2013 – Present • Manaus, AM">Mai 2013 – Atual • Manaus, AM</span>
+          </div>
+          <ul>
+            <li data-pt="Migração de máquinas virtuais (Xen → Oracle VM → cluster Nutanix HCI de 7 nós) com downtime mínimo e zero perda de dados."
+                data-en="Virtual machine migration (Xen → Oracle VM → 7-node Nutanix HCI cluster) with minimal downtime and zero data loss.">
+              Migração de máquinas virtuais (Xen → Oracle VM → cluster Nutanix HCI de 7 nós) com downtime mínimo e zero perda de dados.
+            </li>
+            <li data-pt="Migração e otimização de políticas de firewall de perímetro (Iptables → pfSense → Palo Alto NGFW → Sophos NGFW)."
+                data-en="Perimeter firewall rule migration and optimization (Iptables → pfSense → Palo Alto NGFW → Sophos NGFW).">
+              Migração e otimização de políticas de firewall de perímetro (Iptables → pfSense → Palo Alto NGFW → Sophos NGFW).
+            </li>
+            <li data-pt="Otimização do modelo meteorológico BRAMS via reorganização de scripts e servidores, reduzindo o tempo de processamento em ~15%."
+                data-en="Optimization of the BRAMS meteorological model by reorganizing scripts and servers, reducing processing time by ~15%.">
+              Otimização do modelo meteorológico BRAMS via reorganização de scripts e servidores, reduzindo o tempo de processamento em ~15%.
+            </li>
+            <li data-pt="Automação de servidores Linux com Ansible, Python e Bash, além de monitoramento centralizado com Zabbix e Grafana."
+                data-en="Linux server automation with Ansible, Python, and Bash, alongside centralized monitoring using Zabbix and Grafana.">
+              Automação de servidores Linux com Ansible, Python e Bash, além de monitoramento centralizado com Zabbix e Grafana.
+            </li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Nutanix HCI</span>
+            <span class="tag">Palo Alto / Sophos NGFW</span>
+            <span class="tag">Ansible</span>
+            <span class="tag">Zabbix &amp; Grafana</span>
+            <span class="tag">Linux / Active Directory</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="role-header">
+            <div>
+              <span class="role-title" data-pt="Analista em Ciência e Tecnologia" data-en="Science and Technology Analyst">Analista em Ciência e Tecnologia</span> •
+              <span class="role-company">Ministério das Comunicações</span>
+            </div>
+            <span class="role-date" data-pt="Nov 2021 – Jun 2022" data-en="Nov 2021 – Jun 2022">Nov 2021 – Jun 2022</span>
+          </div>
+          <ul>
+            <li data-pt="Implantações automatizadas via pipelines GitLab CI/CD em clusters Kubernetes gerenciados pelo Rancher."
+                data-en="Automated deployments via GitLab CI/CD pipelines onto Rancher-managed Kubernetes clusters.">
+              Implantações automatizadas via pipelines GitLab CI/CD em clusters Kubernetes gerenciados pelo Rancher.
+            </li>
+            <li data-pt="Administração de regras Palo Alto NGFW, bancos de dados PostgreSQL, servidores Linux e scripts em Python/Bash."
+                data-en="Administration of Palo Alto NGFW rules, PostgreSQL databases, Linux servers, and Python/Bash automation scripts.">
+              Administração de regras Palo Alto NGFW, bancos de dados PostgreSQL, servidores Linux e scripts em Python/Bash.
+            </li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Kubernetes / Rancher</span>
+            <span class="tag">GitLab CI/CD</span>
+            <span class="tag">Palo Alto NGFW</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="role-header">
+            <div>
+              <span class="role-title" data-pt="Analista de TI / Redes &amp; Docente" data-en="IT / Network Analyst &amp; Lecturer">Analista de TI / Redes &amp; Docente</span> •
+              <span class="role-company">INDT (Nokia), PRODAM-AM, FUCAPI &amp; Uninorte</span>
+            </div>
+            <span class="role-date">2005 – 2013 • Manaus, AM</span>
+          </div>
+          <ul>
+            <li data-pt="Administração de ambientes mistos Linux/Unix/Windows, virtualização VMware vSphere, Exchange, LDAP, Squid, Postfix e switches Cisco."
+                data-en="Administration of mixed Linux/Unix/Windows environments, VMware vSphere virtualization, Exchange, LDAP, Squid, Postfix, and Cisco switches.">
+              Administração de ambientes mistos Linux/Unix/Windows, virtualização VMware vSphere, Exchange, LDAP, Squid, Postfix e switches Cisco.
+            </li>
+            <li data-pt="Migração de dois datacenters (incluindo servidores e mainframe) e implantação de firewalls SonicWall NGFW."
+                data-en="Migration of two datacenters (including servers and mainframe) and deployment of SonicWall NGFW firewalls.">
+              Migração de dois datacenters (incluindo servidores e mainframe) e implantação de firewalls SonicWall NGFW.
+            </li>
+            <li data-pt="Docência em Redes de Computadores, GNU/Linux, Segurança Web e Fundamentos de Computação (FUCAPI e Uninorte)."
+                data-en="Lectured courses on Computer Networking, GNU/Linux, Web Security, and Computer Fundamentals (FUCAPI and Uninorte).">
+              Docência em Redes de Computadores, GNU/Linux, Segurança Web e Fundamentos de Computação (FUCAPI e Uninorte).
+            </li>
+          </ul>
+          <div class="tags">
+            <span class="tag">VMware vSphere</span>
+            <span class="tag">SonicWall NGFW</span>
+            <span class="tag">Cisco / LDAP</span>
+            <span class="tag">Nagios / Cacti</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-pt="Repositórios em Destaque" data-en="Featured Repositories">Repositórios em Destaque</h2>
       <div class="grid">
         <div class="card">
           <div>
             <h3>dados_redemet</h3>
-            <p>Scripts em Python para coleta e integração de dados meteorológicos da rede REDEMET.</p>
+            <p data-pt="Scripts em Python para coleta e integração de dados meteorológicos da rede REDEMET."
+               data-en="Python scripts for collecting and integrating meteorological data from the REDEMET network.">
+              Scripts em Python para coleta e integração de dados meteorológicos da rede REDEMET.
+            </p>
           </div>
-          <a href="https://github.com" target="_blank" rel="noopener" class="repo-link">Ver código →</a>
+          <a href="https://github.com/ricardogorayeb/dados_redemet" target="_blank" rel="noopener" class="repo-link" data-pt="Ver código →" data-en="View code →">Ver código →</a>
         </div>
         <div class="card">
           <div>
             <h3>personal</h3>
-            <p>Utilitários, scripts em Shell e automações voltadas para administração de sistemas e rotina técnica.</p>
+            <p data-pt="Utilitários, scripts em Shell e automações voltadas para administração de sistemas e rotina técnica."
+               data-en="Shell utilities and automation scripts focused on systems administration and daily technical operations.">
+              Utilitários, scripts em Shell e automações voltadas para administração de sistemas e rotina técnica.
+            </p>
           </div>
-          <a href="https://github.com" target="_blank" rel="noopener" class="repo-link">Ver código →</a>
+          <a href="https://github.com/ricardogorayeb/personal" target="_blank" rel="noopener" class="repo-link" data-pt="Ver código →" data-en="View code →">Ver código →</a>
         </div>
         <div class="card">
           <div>
             <h3>kubernetes-deploy-go</h3>
-            <p>Estudos e práticas de deploy de aplicações Go em clusters Kubernetes e fluxos cloud-native.</p>
+            <p data-pt="Práticas de deploy de aplicações Go em clusters Kubernetes e fluxos cloud-native."
+               data-en="Deployment practices for Go applications on Kubernetes clusters and cloud-native workflows.">
+              Práticas de deploy de aplicações Go em clusters Kubernetes e fluxos cloud-native.
+            </p>
           </div>
-          <a href="https://github.com" target="_blank" rel="noopener" class="repo-link">Ver código →</a>
+          <a href="https://github.com/ricardogorayeb/kubernetes-deploy-go" target="_blank" rel="noopener" class="repo-link" data-pt="Ver código →" data-en="View code →">Ver código →</a>
         </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-pt="Formação Acadêmica" data-en="Education">Formação Acadêmica</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="edu-title" data-pt="Pós-Graduação em Informática" data-en="Postgraduate Degree in Informatics">Pós-Graduação em Informática</div>
+          <p>ULBRA • 2007 – 2008</p>
+        </div>
+        <div class="card">
+          <div class="edu-title" data-pt="Bacharelado em Tecnologia da Informação" data-en="Bachelor's Degree in Information Technology">Bacharelado em Tecnologia da Informação</div>
+          <p>Centro Universitário Nilton Lins • 2002 – 2006</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-pt="Contato Profissional" data-en="Professional Contact">Contato Profissional</h2>
+      <div class="contact-box"
+           data-pt="Para proteção contra web scraping e spam automatizado, meu e-mail e telefone pessoais não ficam expostos publicamente. Recrutadores e gestores podem entrar em contato diretamente pelo meu <a href='https://www.linkedin.com/in/ricardogorayeb/' target='_blank' rel='noopener'>perfil oficial no LinkedIn</a>."
+           data-en="To protect against web scraping and automated spam, my personal email and phone number are not publicly exposed. Recruiters and hiring managers can reach out directly via my <a href='https://www.linkedin.com/in/ricardogorayeb/' target='_blank' rel='noopener'>official LinkedIn profile</a>.">
+        Para proteção contra web scraping e spam automatizado, meu e-mail e telefone pessoais não ficam expostos publicamente. Recrutadores e gestores podem entrar em contato diretamente pelo meu <a href="https://www.linkedin.com/in/ricardogorayeb/" target="_blank" rel="noopener">perfil oficial no LinkedIn</a>.
       </div>
     </section>
 
@@ -238,5 +553,19 @@
       <p>"Securing critical environments, automating resilience." • Ricardo Gorayeb</p>
     </footer>
   </div>
+
+  <script>
+    let currentLang = 'pt';
+    function toggleLang() {
+      currentLang = currentLang === 'pt' ? 'en' : 'pt';
+      document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+      document.getElementById('langToggle').textContent =
+        currentLang === 'pt' ? '🌐 Switch to English' : '🌐 Mudar para Português';
+
+      document.querySelectorAll('[data-pt]').forEach(el => {
+        el.innerHTML = el.getAttribute(`data-${currentLang}`);
+      });
+    }
+  </script>
 </body>
 </html>
