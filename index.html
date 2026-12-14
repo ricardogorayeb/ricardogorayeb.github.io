@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ricardo Gorayeb | CyberSec & Infra Engineer</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.25rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .bio {
+      margin-bottom: 1.5rem;
+      color: #d1d5db;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    section {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .card ul {
+      list-style: none;
+    }
+
+    .card li::before {
+      content: "▹ ";
+      color: var(--accent);
+    }
+
+    .repo-link {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--text);
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .repo-link:hover { color: var(--accent); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">root@ricardogorayeb:~# whoami</span>
+      <h1>Ricardo Gorayeb</h1>
+      <p class="subtitle">CyberSec & Infra Engineer • Manaus, AM</p>
+      <p class="bio">
+        Analista em Ciência e Tecnologia no <strong>CENSIPAM</strong>, especializado em proteção de ambientes críticos, arquitetura Linux, automação, resiliência operacional e conformidade de sistemas sensíveis.
+      </p>
+      <div class="actions">
+        <!-- Substitua o # pelo link completo do seu LinkedIn -->
+        <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn btn-primary">Conectar no LinkedIn</a>
+        <a href="https://github.com/ricardogorayeb" target="_blank" rel="noopener" class="btn btn-secondary">GitHub (@ricardogorayeb)</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Certificações & Especialidades</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Cibersegurança</h3>
+          <ul>
+            <li>CompTIA Security+</li>
+            <li>LPIC-3 Security</li>
+            <li>Redução de Riscos & Resposta a Incidentes</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Infraestrutura & Redes</h3>
+          <ul>
+            <li>Administração Avançada Linux</li>
+            <li>Palo Alto Networks & SonicWall</li>
+            <li>Virtualização Nutanix</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Automação & Observabilidade</h3>
+          <ul>
+            <li>Zabbix Certified Specialist</li>
+            <li>Automação com Ansible</li>
+            <li>Contêineres & Kubernetes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Repositórios em Destaque</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <h3>dados_redemet</h3>
+            <p>Scripts em Python para coleta e integração de dados meteorológicos da rede REDEMET.</p>
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener" class="repo-link">Ver código →</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>personal</h3>
+            <p>Utilitários, scripts em Shell e automações voltadas para administração de sistemas e rotina técnica.</p>
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener" class="repo-link">Ver código →</a>
+        </div>
+        <div class="card">
+          <div>
+            <h3>kubernetes-deploy-go</h3>
+            <p>Estudos e práticas de deploy de aplicações Go em clusters Kubernetes e fluxos cloud-native.</p>
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener" class="repo-link">Ver código →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>"Securing critical environments, automating resilience." • Ricardo Gorayeb</p>
+    </footer>
+  </div>
+</body>
+</html>
